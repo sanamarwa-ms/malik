@@ -1,3 +1,4 @@
+
 (() => {
   "use strict";
 
@@ -38,7 +39,7 @@
 
     document.addEventListener("click", event => {
       if (menu.getAttribute("aria-expanded") === "true" &&
-          !links.contains(event.target) && !menu.contains(event.target)) {
+        !links.contains(event.target) && !menu.contains(event.target)) {
         closeMenu();
       }
     });
@@ -110,32 +111,98 @@
   }
 
 
-  // Gentle, lightweight snowfall. Disabled for reduced-motion users.
-  const snowLayer = document.querySelector("#snowfall");
-  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (snowLayer && !motionPreference.matches) {
-    const mobile = window.matchMedia("(max-width: 600px)").matches;
-    const flakeCount = mobile ? 13 : 24;
-    const fragment = document.createDocumentFragment();
-    for (let i = 0; i < flakeCount; i += 1) {
-      const flake = document.createElement("span");
-      flake.className = "snowflake";
-      flake.style.setProperty("--x", `${Math.random() * 100}%`);
-      flake.style.setProperty("--size", `${2 + Math.random() * (mobile ? 2 : 3)}px`);
-      flake.style.setProperty("--opacity", `${0.28 + Math.random() * 0.48}`);
-      flake.style.setProperty("--duration", `${13 + Math.random() * 17}s`);
-      flake.style.setProperty("--delay", `${-Math.random() * 28}s`);
-      flake.style.setProperty("--drift", `${-35 + Math.random() * 70}px`);
-      fragment.appendChild(flake);
-    }
-    snowLayer.appendChild(fragment);
-    const updateSnowMotion = event => {
-      if (event.matches) snowLayer.replaceChildren();
-    };
-    if (motionPreference.addEventListener) motionPreference.addEventListener("change", updateSnowMotion);
-    else if (motionPreference.addListener) motionPreference.addListener(updateSnowMotion);
-  }
+  /* =================================
+     FALLING CANADIAN MAPLE LEAVES
+  ================================= */
 
-  const year = document.querySelector("#year");
-  if (year) year.textContent = new Date().getFullYear();
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.querySelector(".maple-leaves");
+
+    if (!container) return;
+
+    // Respect accessibility preferences
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const isMobile = window.innerWidth <= 640;
+    const leafCount = isMobile ? 7 : 12;
+
+    // Muted autumn colours suited to a minimalist portfolio
+    const colours = [
+      "#A94F3D", // muted red
+      "#BD7657", // terracotta
+      "#8C654C", // warm brown
+      "#78866B", // sage green
+      "#B18B62"  // golden brown
+    ];
+
+    // Recognisable Canadian maple leaf silhouette
+
+    const mapleSVG = `
+  <svg viewBox="0 0 100 130"
+       xmlns="http://www.w3.org/2000/svg"
+       aria-hidden="true">
+
+    <path
+      fill="currentColor"
+      d="
+        M50 3
+        L58 30
+        L77 17
+        L70 43
+        L96 36
+        L77 61
+        L91 75
+        L64 77
+        L69 99
+        L50 88
+        L31 99
+        L36 77
+        L9 75
+        L23 61
+        L4 36
+        L30 43
+        L23 17
+        L42 30
+        Z
+      "
+    />
+
+    <path
+      d="M50 83 L50 127"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".75"
+    />
+  </svg>
+`;
+
+
+    for (let i = 0; i < leafCount; i++) {
+      const leaf = document.createElement("div");
+
+      leaf.className = "maple-leaf";
+      leaf.innerHTML = mapleSVG;
+      leaf.setAttribute("aria-hidden", "true");
+
+      const size = 18 + Math.random() * 20;
+      const duration = 14 + Math.random() * 16;
+      const delay = Math.random() * -duration;
+      const opacity = 0.35 + Math.random() * 0.3;
+      const colour =
+        colours[Math.floor(Math.random() * colours.length)];
+
+      leaf.style.setProperty("--left", `${Math.random() * 100}%`);
+      leaf.style.setProperty("--size", `${size}px`);
+      leaf.style.setProperty("--duration", `${duration}s`);
+      leaf.style.setProperty("--delay", `${delay}s`);
+      leaf.style.setProperty("--opacity", opacity);
+      leaf.style.setProperty("--color", colour);
+
+      container.appendChild(leaf);
+    }
+  });
 })();
