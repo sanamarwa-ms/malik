@@ -130,47 +130,57 @@
 
     // Muted autumn colours suited to a minimalist portfolio
     const colours = [
-      "#A94F3D", // muted red
+      "#a4351f", // muted red
       "#BD7657", // terracotta
       "#8C654C", // warm brown
-      "#78866B", // sage green
+      // "#78866B", // sage green
       "#B18B62"  // golden brown
     ];
 
     // Recognisable Canadian maple leaf silhouette
 
+
     const mapleSVG = `
-  <svg viewBox="0 0 100 130"
+  <svg viewBox="0 0 100 140"
        xmlns="http://www.w3.org/2000/svg"
        aria-hidden="true">
 
     <path
       fill="currentColor"
       d="
-        M50 3
-        L58 30
-        L77 17
-        L70 43
-        L96 36
-        L77 61
-        L91 75
-        L64 77
-        L69 99
-        L50 88
-        L31 99
-        L36 77
-        L9 75
-        L23 61
-        L4 36
-        L30 43
-        L23 17
-        L42 30
+        M50 2
+        L59 42
+
+        L78 23
+        L73 51
+
+        L96 43
+        L79 67
+
+        L92 79
+        L65 81
+
+        L70 105
+        L50 94
+
+        L30 105
+        L35 81
+
+        L8 79
+        L21 67
+
+        L4 43
+        L27 51
+
+        L22 23
+        L41 42
+
         Z
       "
     />
 
     <path
-      d="M50 83 L50 127"
+      d="M50 91 L50 137"
       fill="none"
       stroke="currentColor"
       stroke-width="3"
