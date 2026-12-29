@@ -142,54 +142,39 @@
 
 
     const mapleSVG = `
-  <svg viewBox="0 0 100 140"
-       xmlns="http://www.w3.org/2000/svg"
-       aria-hidden="true">
-
-    <path
-      fill="currentColor"
-      d="
-        M50 2
-        L59 42
-
-        L78 23
-        L73 51
-
-        L96 43
-        L79 67
-
-        L92 79
-        L65 81
-
-        L70 105
-        L50 94
-
-        L30 105
-        L35 81
-
-        L8 79
-        L21 67
-
-        L4 43
-        L27 51
-
-        L22 23
-        L41 42
-
-        Z
-      "
-    />
-
-    <path
-      d="M50 91 L50 137"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="3"
-      stroke-linecap="round"
-      opacity=".75"
-    />
-  </svg>
+<svg viewBox="0 0 100 135" xmlns="http://w3.org" aria-hidden="true">
+  <!-- Classic 11-point Maple Leaf -->
+  <path fill="currentColor" d="
+    M50 4
+    L60 22
+    L71 19
+    L67 45
+    L78 39
+    L81 47
+    L96 51
+    L89 65
+    L94 71
+    L68 85
+    L71 95
+    L51.5 92
+    L51.5 131
+    L48.5 131
+    L48.5 92
+    L29 95
+    L32 85
+    L6 71
+    L11 65
+    L4 51
+    L19 47
+    L22 39
+    L33 45
+    L29 19
+    L40 22
+    Z
+  " />
+</svg>
 `;
+
 
 
     for (let i = 0; i < leafCount; i++) {

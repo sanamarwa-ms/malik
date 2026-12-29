@@ -98,7 +98,7 @@ header {
 
 .hero {
   min-height: 680px;
-  padding: 110px 0 90px;
+  padding: 20px 0 90px;
   display: grid;
   grid-template-columns: 1.5fr 0.7fr;
   gap: 90px;
@@ -314,7 +314,7 @@ h2 {
 }
 
 .project.featured {
-  background: #e9ecdf;
+  /* background: #e9ecdf; */
 }
 
 .project-meta {
@@ -2476,7 +2476,7 @@ footer a:hover,
 
 .tech-logo:hover {
   opacity: 1;
-  transform: translateY(-4px);
+  /* transform: translateY(-4px); */
 }
 
 .tech-logo img {
