@@ -536,7 +536,7 @@ h2 {
 }
 
 .dark-section {
-  background: var(--dark);
+  /* background: var(--dark); */
   color: #f4f4ed;
 }
 
@@ -1596,6 +1596,8 @@ h2 em {
 
 .dark-section {
   background: #101d35;
+  background: black;
+
   color: #f4f1eb;
 }
 
@@ -2415,7 +2417,8 @@ footer a:hover,
   width: 100%;
   padding: 65px 0;
   overflow: hidden;
-  background: var(--navy, #17283f);
+  /* background: var(--navy, #17283f); */
+  background: black;
   color: var(--ivory, #f5f2ed);
 }
 
@@ -2734,6 +2737,7 @@ footer a:hover,
   padding: clamp(45px, 7vw, 75px) 0;
   overflow: hidden;
   background: #17283f;
+  background: black;
   color: #f5f2ed;
 }
 
